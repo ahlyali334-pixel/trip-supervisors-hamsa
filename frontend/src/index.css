@@ -1,0 +1,23 @@
+@import '@fontsource/cairo/arabic-400.css';
+@import '@fontsource/cairo/arabic-600.css';
+@import '@fontsource/cairo/arabic-700.css';
+@import '@fontsource/cairo/latin-400.css';
+@import '@fontsource/cairo/latin-600.css';
+@import '@fontsource/cairo/latin-700.css';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body { @apply bg-slate-50 text-slate-800 font-sans antialiased; }
+.card { @apply bg-white rounded-2xl border border-slate-200 shadow-sm; }
+.btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition disabled:opacity-50 disabled:cursor-not-allowed; }
+.btn-primary { @apply btn bg-brand-800 text-white hover:bg-brand-700; }
+.btn-gold { @apply btn bg-gold-500 text-brand-950 hover:bg-gold-400; }
+.btn-green { @apply btn bg-emerald-600 text-white hover:bg-emerald-500; }
+.btn-ghost { @apply btn border border-slate-200 bg-white text-slate-700 hover:bg-slate-50; }
+.btn-danger { @apply btn bg-red-600 text-white hover:bg-red-500; }
+.btn-sm { @apply px-3 py-1.5 text-xs; }
+.input { @apply w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100; }
+.label { @apply mb-1 block text-xs font-semibold text-slate-600; }
+.th { @apply px-4 py-3 text-start text-xs font-semibold text-slate-500 whitespace-nowrap; }
+.td { @apply px-4 py-3 text-sm; }
