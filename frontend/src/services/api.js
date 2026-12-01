@@ -47,6 +47,7 @@ export const api = {
   me: () => request('GET', '/auth/me'),
   changePassword: (b) => request('POST', '/auth/change-password', b),
   dashboard: () => request('GET', '/dashboard'),
+  briefing: (day) => request('GET', '/briefing?day=' + day),
   supervisors: (f) => request('GET', '/supervisors' + qs(f)),
   createSupervisor: (b) => request('POST', '/supervisors', b),
   updateSupervisor: (id, b) => request('PUT', `/supervisors/${id}`, b),

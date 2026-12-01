@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { NavLink, Outlet, useNavigate } from 'react-router-dom';
-import { LayoutDashboard, Users, Bus, CalendarClock, Bell, MessageSquare, Settings, LogOut, Menu, X, AlertTriangle } from 'lucide-react';
+import { LayoutDashboard, Users, Bus, CalendarClock, Bell, MessageSquare, Settings, LogOut, Menu, X, AlertTriangle, CalendarDays } from 'lucide-react';
 import { todayLong } from '../utils/format';
 import { WhatsAppProvider, useWhatsApp } from '../components/WhatsApp';
 import { Avatar } from '../components/ui';
@@ -9,6 +9,7 @@ import { UserCheck } from 'lucide-react';
 
 const NAV = [
   ['/', 'لوحة التحكم', LayoutDashboard, true],
+  ['/today', 'النهارده وبكرة', CalendarDays],
   ['/supervisors', 'المشرفين', Users],
   ['/trips', 'الرحلات', Bus],
   ['/upcoming', 'الرحلات القادمة', CalendarClock],
@@ -35,7 +36,7 @@ function Banner() {
 export default function AppLayout({ user, onLogout }) {
   const [open, setOpen] = useState(false);
   const nav = useNavigate();
-  const items = user.role === 'admin' ? [...NAV.slice(0, 6), ['/users', 'المستخدمين', UserCheck], NAV[6]] : NAV;
+  const items = user.role === 'admin' ? [...NAV.slice(0, 7), ['/users', 'المستخدمين', UserCheck], NAV[7]] : NAV;
   return (
     <UserCtx.Provider value={user}>
     <WhatsAppProvider>

@@ -4,6 +4,7 @@ import { api, getToken, setToken } from './services/api';
 import AppLayout from './layouts/AppLayout';
 import Login from './pages/Login';
 import Dashboard from './pages/Dashboard';
+import Today from './pages/Today';
 import Supervisors from './pages/Supervisors';
 import Trips from './pages/Trips';
 import TripDetails from './pages/TripDetails';
@@ -36,6 +37,7 @@ export default function App() {
     <Routes>
       <Route element={<AppLayout user={user} onLogout={() => { setToken(null); setUser(null); }} />}>
         <Route index element={<Dashboard />} />
+        <Route path="today" element={<Today />} />
         <Route path="supervisors" element={<Supervisors />} />
         <Route path="trips" element={<Trips />} />
         <Route path="upcoming" element={<Trips upcoming />} />

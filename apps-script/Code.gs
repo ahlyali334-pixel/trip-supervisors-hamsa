@@ -25,7 +25,7 @@ const SCHEMA = {
   app_settings: { id: 'int', key: 'str', value: 'str', updated_at: 'str' },
 };
 
-const DEFAULT_TEMPLATE = 'مرحبًا {{supervisor_name}} 👋\n\nنذكركم بموعد الرحلة القادمة:\n\nاسم الرحلة: {{trip_name}}\nالتاريخ: {{trip_date}}\nالوقت: {{trip_time}}\nنقطة التجمع: {{meeting_point}}\nالوجهة: {{destination}}\n\nبرجاء التأكد من الحضور في الموعد المحدد.\n\nشكراً لكم ❤️';
+const DEFAULT_TEMPLATE = 'السلام عليكم ورحمة الله وبركاته {{supervisor_name}}،\n\nمع حضرتك أستاذ علي، إن شاء الله هكون المسؤول عن المتابعة مع حضرتك بخصوص برنامج رفيق. تشرفت بحضرتك.\n\nالرحلة: {{trip_name}}\nالميعاد: يوم {{trip_date}} الساعة {{trip_time}}\nنقطة التجمع: {{meeting_point}}\nالوجهة: {{destination}}\n\nحضرتك بتعمل التأكيد من على البرنامج وبتبعتلي الأسكرين.';
 const VARS = ['supervisor_name', 'trip_name', 'trip_code', 'trip_date', 'trip_time', 'meeting_point', 'destination'];
 const PRESET_REMINDERS = [48, 24, 12, 6, 2];
 const DEFAULT_ON = [24, 2];
@@ -244,7 +244,8 @@ function templateParams_(trip, sup) {
 function waConfig_() {
   return { token: prop_('WHATSAPP_ACCESS_TOKEN'), phoneNumberId: prop_('WHATSAPP_PHONE_NUMBER_ID'), apiVersion: prop_('WHATSAPP_API_VERSION') || 'v21.0', templateName: prop_('WHATSAPP_TEMPLATE_NAME') || 'trip_reminder', templateLang: prop_('WHATSAPP_TEMPLATE_LANG') || 'ar' };
 }
-function waConfigured_() { const c = waConfig_(); return !!(c.token && c.phoneNumberId); }
+// الإرسال التلقائي (Cloud API) واقف: مش بيشتغل إلا لو الخاصية WHATSAPP_AUTOSEND = on، حتى لو التوكن موجود.
+function waConfigured_() { const c = waConfig_(); return prop_('WHATSAPP_AUTOSEND') === 'on' && !!(c.token && c.phoneNumberId); }
 
 function waSendTemplate_(phone, params) {
   const c = waConfig_();
@@ -586,6 +587,14 @@ function dashboard_(c) {
   };
 }
 
+// شاشة "اليوم" و"بكرة": رحلات اليوم (أو بكرة) ومعاها كل مشرف وحالة تأكيده وآخر رسالة اتبعتتله
+function briefing_(c) {
+  const tomorrow = c.query.day === 'tomorrow';
+  const day = tomorrow ? cairoDate_(new Date(Date.now() + 86400000)) : today_();
+  const trips = T_('trips').all().filter((t) => t.trip_date === day && t.status !== 'cancelled').sort(cmpTrip_);
+  return { day: tomorrow ? 'tomorrow' : 'today', date: day, trips: trips.map((t) => tripGet_({ params: { id: t.id } })) };
+}
+
 /* ============================ واتساب / WhatsApp ============================ */
 function waStatus_() {
   const cfg = waConfig_(); const ok = waConfigured_();
@@ -692,6 +701,7 @@ route_('POST', '/users/:id/reject', 'admin', (c) => userSetStatus_(c, 'rejected'
 route_('PATCH', '/users/:id/role', 'admin', userSetRole_);
 route_('PATCH', '/users/:id/can-send', 'admin', userSetCanSend_);
 route_('DELETE', '/users/:id', 'admin', userDelete_);
+route_('GET', '/briefing', 'user', briefing_);
 route_('GET', '/whatsapp/status', 'user', waStatus_);
 route_('GET', '/whatsapp/logs', 'user', waLogs_);
 route_('GET', '/whatsapp/settings', 'user', waGetSettings_);
